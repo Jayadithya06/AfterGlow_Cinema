@@ -8,7 +8,9 @@ type Message = { id: string; name: string; message: string; time: number; system
 type PlaybackState = { playing: boolean; position: number; videoUrl: string; updatedAt: number };
 type PlayerSettings = { volume: number; speed: number; subtitleUrl: string; subtitleLanguage: string };
 type Snapshot = { roomId: string; participants: Person[]; messages: Message[]; hostId: string; videoUrl: string; playing: boolean; position: number; updatedAt?: number; settings?: PlayerSettings; locked?: boolean; inCallIds?: string[] };
-const API = `${window.location.protocol}//${window.location.hostname}:3001`;
+const API = import.meta.env.DEV
+  ? `${window.location.protocol}//${window.location.hostname}:3001`
+  : window.location.origin;
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname);
