@@ -200,5 +200,18 @@ io.on('connection', socket => {
   });
 });
 
+// Serve the production frontend built by Vite
+const distDir = path.resolve('dist');
+
+app.use(express.static(distDir));
+
+// React frontend routes, including /room/:id
+app.get(/.*/, (_req, res) => {
+  res.sendFile(path.join(distDir, 'index.html'));
+});
+
 const port = Number(process.env.PORT || 3001);
-httpServer.listen(port, () => console.log(`Afterglow server listening on http://localhost:${port}`));
+
+httpServer.listen(port, () => {
+  console.log(`Afterglow server listening on port ${port}`);
+});
