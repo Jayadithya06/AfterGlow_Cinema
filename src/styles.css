@@ -226,3 +226,339 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(max-width:760px){.cinema-workspace{gap:12px}.screen-heading{margin-bottom:10px}.cinema-stage>.player{aspect-ratio:16/9}.face-dock-list{display:flex;justify-content:center;flex-wrap:wrap;overflow-x:hidden}.face-dock-tile{flex:0 1 clamp(96px,25vw,132px)}.chat-card{max-height:46vh}.room-layout{padding-bottom:20px}}
 @media(max-width:480px){.face-dock-list{gap:6px}.face-dock-tile{flex-basis:calc(33.333% - 5px);height:60px}.room-person-row{gap:6px}.person-actions{gap:3px}.person-actions button{font-size:8px}.chat-card{padding:13px 11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Afterglow Cinema — mobile responsive improvements */
+
+/* Make logo buttons consistent on every screen */
+.topbar .brand {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Homepage footer should not overlap content */
+.home:not(.prejoin-home) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.home:not(.prejoin-home) footer {
+  position: static;
+  margin-top: auto;
+}
+
+/* Pre-join back button */
+.prejoin-back {
+  margin: 18px 6vw 0;
+}
+
+/* Tablet and smaller screens */
+@media (max-width: 760px) {
+  .topbar {
+    height: 64px;
+    padding: 0 18px;
+  }
+
+  .nav-note {
+    display: none;
+  }
+
+  .hero {
+    padding: 11vh 22px 55px;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 10vw, 64px);
+  }
+
+  .hero > p {
+    font-size: 14px;
+  }
+
+  .home-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 14px;
+  }
+
+  .home-actions > .primary {
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .join-box {
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .join-box input {
+    flex: 1;
+    width: 0;
+  }
+
+  .name-field {
+    flex-wrap: wrap;
+  }
+
+  .home:not(.prejoin-home) footer {
+    gap: 12px;
+    flex-wrap: wrap;
+    line-height: 1.6;
+    padding: 18px;
+  }
+
+  .prejoin-card {
+    margin: 8vh auto 45px;
+    width: calc(100% - 32px);
+    padding: 34px 22px;
+  }
+
+  .prejoin-card h1 {
+    font-size: clamp(36px, 9vw, 48px);
+  }
+
+  /* Watch room */
+  .room-shell .topbar {
+    height: 62px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .room-shell .topbar .brand {
+    font-size: 11px;
+    letter-spacing: .12em;
+  }
+
+  .room-code {
+    font-size: 9px;
+  }
+
+  .room-shell .topbar .small {
+    font-size: 10px;
+    padding: 8px;
+    white-space: nowrap;
+  }
+
+  .room-layout {
+    padding: 16px 12px 24px;
+  }
+
+  .cinema-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .screen-heading {
+    gap: 8px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .screen-heading h1 {
+    font-size: 26px;
+  }
+
+  .cinema-stage > .player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .source-row {
+    flex-direction: column;
+  }
+
+  .source-row input {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .playback-row {
+    flex-wrap: wrap;
+  }
+
+  .cinema-face-dock {
+    padding: 10px;
+  }
+
+  .face-dock-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .face-dock-tile {
+    flex: 0 1 110px;
+    height: 65px;
+  }
+
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .chat-card {
+    width: 100%;
+    min-height: 280px;
+    max-height: 420px;
+  }
+
+  .messages {
+    min-height: 150px;
+  }
+
+  .room-people-list {
+    max-height: 220px;
+  }
+
+  .call-panel {
+    padding: 13px;
+  }
+
+  .call-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .player-settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .setting-control,
+  .volume-control {
+    min-width: 0;
+  }
+
+  .subtitle-upload-control {
+    grid-column: span 2;
+  }
+}
+
+/* Small mobile phones */
+@media (max-width: 480px) {
+  .hero {
+    padding: 9vh 18px 45px;
+  }
+
+  .hero h1 {
+    font-size: 45px;
+    margin: 20px 0;
+  }
+
+  .hero > p {
+    font-size: 13px;
+  }
+
+  .prejoin-back {
+    margin: 14px 16px 0;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .prejoin-card {
+    margin-top: 6vh;
+    padding: 30px 18px;
+  }
+
+  .room-shell .topbar {
+    padding: 0 9px;
+  }
+
+  .room-shell .topbar .brand {
+    gap: 5px;
+    font-size: 10px;
+    letter-spacing: .08em;
+  }
+
+  .room-code {
+    font-size: 8px;
+  }
+
+  .room-shell .topbar .small {
+    font-size: 0;
+    padding: 8px;
+  }
+
+  .room-layout {
+    padding: 13px 9px 20px;
+  }
+
+  .screen-heading h1 {
+    font-size: 23px;
+  }
+
+  .face-dock-list {
+    gap: 6px;
+  }
+
+  .face-dock-tile {
+    flex-basis: calc(33.333% - 5px);
+    height: 58px;
+  }
+
+  .player-controls {
+    padding: 11px;
+  }
+
+  .player-controls .control-buttons {
+    justify-content: space-between;
+    gap: 3px;
+  }
+
+  .player-settings {
+    gap: 10px;
+  }
+
+  .setting-control select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .call-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .call-control {
+    padding: 9px;
+    font-size: 10px;
+  }
+
+  .room-person-row {
+    gap: 6px;
+  }
+
+  .person-actions {
+    gap: 3px;
+  }
+
+  .person-actions button {
+    font-size: 8px;
+    padding: 5px;
+  }
+
+  .chat-card {
+    padding: 12px 10px;
+  }
+
+  .toast {
+    bottom: 12px;
+    font-size: 11px;
+  }
+}
+
+/* Prevent accidental horizontal scrolling */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}

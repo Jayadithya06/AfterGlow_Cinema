@@ -240,7 +240,19 @@ export default function App() {
 
   useEffect(() => { const onPop = () => setPath(window.location.pathname); window.addEventListener('popstate', onPop); return () => window.removeEventListener('popstate', onPop); }, []);
   useEffect(() => { if (inRoom) setRoomId(path.split('/').pop()!.toUpperCase()); else setHasJoinedRoom(false); }, [path, inRoom]);
-  const navigate = (next: string) => { window.history.pushState({}, '', next); setPath(next); };
+  const navigate = (next: string) => {
+  window.history.pushState({}, '', next);
+  setPath(next);
+  setError('');
+};
+
+const goBack = () => {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    navigate('/');
+  }
+};
 
   const saveDisplayName = (value: string) => {
     const clean = value.trim().slice(0, 24);
@@ -568,7 +580,12 @@ export default function App() {
   }, []);
 
   if (inRoom && !hasJoinedRoom) return <main className="home prejoin-home">
-    <nav className="topbar"><div className="brand"><Clapperboard size={22}/> AFTERGLOW</div><span className="nav-note">A little cinema, a lot of togetherness.</span></nav>
+    <nav className="topbar"><button className="brand" onClick={() => navigate('/')}>
+  <Clapperboard size={22}/> AFTERGLOW
+</button><span className="nav-note">A little cinema, a lot of togetherness.</span></nav>
+    <button className="outline prejoin-back" onClick={() => navigate('/')}>
+      ← Back to home
+    </button>
     <section className="prejoin-card">
       <span className="eyebrow">YOU'VE BEEN INVITED</span>
       <h1>Before the movie<br/><em>what should we call you?</em></h1>
@@ -712,5 +729,7 @@ export default function App() {
     </div>{error && <div className="toast" onClick={() => setError('')}>{error}</div>}
   </main>;
 
-  return <main className="home"><nav className="topbar"><div className="brand"><Clapperboard size={22}/> AFTERGLOW</div><span className="nav-note">A little cinema, a lot of togetherness.</span></nav><section className="hero"><span className="eyebrow">YOUR PRIVATE MOVIE CLUB</span><h1>Some movies are<br/><em>better together.</em></h1><p>Bring your favourite people into one room. Pick a film, settle in, and let the night unfold.</p><div className="home-actions"><button className="primary big" disabled={busy} onClick={createRoom}><Plus size={18}/>{busy ? 'Creating...' : 'Create a room'}</button><div className="join-box"><input value={roomId} onChange={e => setRoomId(e.target.value)} onKeyDown={e => e.key === 'Enter' && joinRoom(roomId)} placeholder="Enter room code"/><button className="outline" onClick={() => joinRoom(roomId)}>Join room <Link2 size={16}/></button></div></div><label className="name-field">YOUR DISPLAY NAME<input value={name} onChange={e => saveDisplayName(e.target.value)} maxLength={24} placeholder="Your name"/></label>{error && <p className="home-error">{error}</p>}</section><footer><span>MADE FOR THE PEOPLE YOU WATCH WITH.</span><span>UP TO 10 PEOPLE · PRIVATE ROOMS</span></footer></main>;
+  return <main className="home"><nav className="topbar"><button className="brand" onClick={() => navigate('/')}>
+  <Clapperboard size={22}/> AFTERGLOW
+</button><span className="nav-note">A little cinema, a lot of togetherness.</span></nav><section className="hero"><span className="eyebrow">YOUR PRIVATE MOVIE CLUB</span><h1>Some movies are<br/><em>better together.</em></h1><p>Bring your favourite people into one room. Pick a film, settle in, and let the night unfold.</p><div className="home-actions"><button className="primary big" disabled={busy} onClick={createRoom}><Plus size={18}/>{busy ? 'Creating...' : 'Create a room'}</button><div className="join-box"><input value={roomId} onChange={e => setRoomId(e.target.value)} onKeyDown={e => e.key === 'Enter' && joinRoom(roomId)} placeholder="Enter room code"/><button className="outline" onClick={() => joinRoom(roomId)}>Join room <Link2 size={16}/></button></div></div><label className="name-field">YOUR DISPLAY NAME<input value={name} onChange={e => saveDisplayName(e.target.value)} maxLength={24} placeholder="Your name"/></label>{error && <p className="home-error">{error}</p>}</section><footer><span>MADE FOR THE PEOPLE YOU WATCH WITH.</span><span>UP TO 10 PEOPLE · PRIVATE ROOMS</span></footer></main>;
 }
